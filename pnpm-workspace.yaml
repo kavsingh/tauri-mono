@@ -21,6 +21,7 @@ catalog:
   '@tsconfig/node26': 26.0.2
   '@tsconfig/strictest': 2.0.9
   '@types/node': 26.6.12
+  effect: 4.2.1
   neverthrow: 8.2.0
   oxlint: 1.98.0
   oxlint-plugin-eslint: 1.98.0
