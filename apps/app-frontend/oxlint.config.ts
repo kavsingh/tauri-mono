@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import router from "@tanstack/eslint-plugin-router";
-import { baseConfig, neverthrow } from "code-config/oxlint";
+import { baseConfig } from "code-config/oxlint";
 import jestDom from "eslint-plugin-jest-dom";
 import solid from "eslint-plugin-solid/configs/v2-strict";
 import testingLibrary from "eslint-plugin-testing-library";
@@ -13,7 +13,7 @@ import type { DummyRuleMap, OxlintConfig } from "oxlint";
 const tailwindRecommended = tailwindcss({ recommended: true });
 
 const config: OxlintConfig = defineConfig({
-	extends: [baseConfig, neverthrow],
+	extends: [baseConfig],
 	env: { node: true, browser: false },
 	ignorePatterns: [
 		"dist/**",
