@@ -8,12 +8,15 @@
 	},
 	"type": "module",
 	"scripts": {
-		"dev": "nx dev app --outputStyle stream",
+		"dev": "conc --kill-others 'nx dev app-frontend --outputStyle stream' 'wait-on tcp:5321 && nx dev app --outputStyle stream'",
+		"dev:docker": "conc --kill-others 'docker compose up --watch app-frontend' 'wait-on tcp:5321 && nx dev app --outputStyle stream'",
 		"test": "nx run-many -t test --outputStyle stream",
 		"test:ci": "nx run-many -t test:ci --outputStyle stream",
+		"e2e": "conc 'nx dev:e2e app-frontend --outputStyle stream' 'wait-on tcp:5321 && nx e2e app-e2e --outputStyle stream'",
 		"lint": "nx run-many -t lint --outputStyle stream && tombi lint --error-on-warnings",
 		"build:mac": "nx build:mac app",
 		"build:win": "nx build:win app",
+		"serve:frontend-prod": "docker compose up app-frontend-prod",
 		"clean:nx": "rimraf ./**/.nx --glob --interactive"
 	},
 	"devDependencies": {
@@ -21,6 +24,7 @@
 		"@tsconfig/strictest": "2.0.9",
 		"@types/node": "26.6.12",
 		"code-config": "workspace:*",
+		"concurrently": "10.1.0",
 		"cross-env": "10.1.0",
 		"lefthook": "2.3.3",
 		"nx": "24.1.1",
@@ -29,7 +33,8 @@
 		"oxlint-tsgolint": "7.0.2009",
 		"rimraf": "6.1.5",
 		"tombi": "1.12.0",
-		"typescript": "7.0.2"
+		"typescript": "7.0.2",
+		"wait-on": "9.5.1"
 	},
 	"packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
