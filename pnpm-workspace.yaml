@@ -58,14 +58,5 @@ skills:
     - .github/skills
 
 minimumReleaseAgeExclude:
-  - '*solid*'
   - '@tanstack/virtual-core@3.19.13 || 3.19.17'
-  - '@wdio/native-core@2.0.0-next.1'
-  - '@wdio/native-spy@2.0.0-next.1'
-  - '@wdio/native-types@3.0.0-next.1'
-  - '@wdio/native-utils@3.0.0-next.1'
-  - '@wdio/tauri-plugin@2.0.0-next.1'
-  - '@wdio/tauri-service@2.0.0-next.1'
-
-trustPolicyExclude:
-  - '*solid*'
+  - '@wdio/*@2.0.0-next.1 || 3.0.0-next.1'
