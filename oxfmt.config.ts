@@ -13,7 +13,7 @@ export default defineConfig({
 		"!**/__mocks__/*.gen.*",
 		"!**/__mocks__/*.generated.*",
 		"!**/__generated__/__mocks__/**",
-		"**/pnpm-*.yaml",
+		"**/pnpm-lock.yaml",
 		"**/*.toml", // formatted via tombi
 	],
 	printWidth: 80,
@@ -31,5 +31,6 @@ export default defineConfig({
 	},
 	overrides: [
 		{ files: ["*.json", "*.jsonc"], options: { trailingComma: "none" } },
+		{ files: ["pnpm-workspace.yaml"], options: { singleQuote: true } },
 	],
 });

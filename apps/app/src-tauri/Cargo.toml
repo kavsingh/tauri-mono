@@ -33,8 +33,8 @@ sysinfo = "0.40.5"
 tauri-plugin-dialog = "2.9.0"
 tauri-plugin-log = "2.10.2"
 tauri-plugin-store = "2.5.1"
-tauri-plugin-wdio = { version = "2.0.0-next", optional = true }
-tauri-plugin-wdio-webdriver = { version = "2.0.0-next", optional = true }
+tauri-plugin-wdio = { version = "2.0.0-next.1", optional = true }
+tauri-plugin-wdio-webdriver = { version = "2.0.0-next.1", optional = true }
 uuid = { version = "1.29.3", features = ["fast-rng", "v4"] }
 
 [dependencies.tauri]

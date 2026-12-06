@@ -9,6 +9,12 @@ packages:
   - apps/*
   - packages/*
 
+skills:
+  dirs:
+    - .agent/skills
+    - .claude/skills
+    - .github/skills
+
 savePrefix: ''
 
 catalog:
@@ -26,7 +32,7 @@ catalogs:
     '@tauri-apps/cli': 2.13.0
     '@tauri-apps/plugin-dialog': 2.9.0
     '@tauri-apps/plugin-log': 2.10.2
-    "@tauri-apps/plugin-store": 2.5.1
+    '@tauri-apps/plugin-store': 2.5.1
 
   wdio:
     '@wdio/tauri-plugin': 2.0.0-next.1
@@ -48,14 +54,8 @@ permissions:
     skills: true
   '@tanstack/solid-router':
     skills: true
-
   solid-js:
     skills: [reactivity-diagnostics, solid-2.0, solid-2.0-cheatsheet]
-skills:
-  dirs:
-    - .agent/skills
-    - .claude/skills
-    - .github/skills
 
 minimumReleaseAgeExclude:
   - '@tanstack/virtual-core@3.19.13 || 3.19.17'
