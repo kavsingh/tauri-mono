@@ -22,9 +22,9 @@ catalog:
   '@tsconfig/strictest': 2.0.9
   '@types/node': 26.6.11
   neverthrow: 8.2.0
-  oxlint: 1.96.0
-  oxlint-plugin-eslint: 1.96.0
-  vite: 8.4.1
+  oxlint: 1.97.0
+  oxlint-plugin-eslint: 1.97.0
+  vite: 8.4.2
 
 catalogs:
   tauri:
