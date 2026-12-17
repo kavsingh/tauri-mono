@@ -54,7 +54,7 @@ pub fn run() {
 		.manage(ManagedSystemStatsState::default())
 		.invoke_handler(specta_builder.invoke_handler())
 		.setup(move |app| {
-			specta_builder.mount_events(app);
+			specta_builder.mount_events(app)?;
 
 			let main_window = app
 				.get_webview_window("main")

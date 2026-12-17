@@ -14,7 +14,6 @@ pub struct SystemInfo {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub fn get_system_info() -> SystemInfo {
 	SystemInfo {
 		os_fullname: &OS_FULLNAME,

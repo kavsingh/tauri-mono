@@ -195,7 +195,6 @@ impl Deref for ManagedSystemStatsState {
 }
 
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn get_system_stats(
 	state: tauri::State<ManagedSystemStatsState>,

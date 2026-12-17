@@ -18,7 +18,7 @@ export default defineConfig((configEnv) => {
 						test: {
 							name: "app",
 							include: ["src/**/*.test.{ts,tsx}"],
-							environment: "jsdom",
+							environment: "happy-dom",
 							setupFiles: ["./src/vitest.setup.ts"],
 							server: { deps: { inline: [/^(?!.*vitest).*$/] } },
 						},

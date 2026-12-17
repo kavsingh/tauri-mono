@@ -32,14 +32,12 @@ fn store_theme_preference(
 }
 
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn get_theme_preference(app_handle: tauri::AppHandle) -> ThemePreference {
 	get_stored_theme_preference(&app_handle)
 }
 
 #[tauri::command]
-#[specta::specta]
 #[allow(clippy::needless_pass_by_value)]
 pub fn set_theme_preference(
 	preference: ThemePreference,
