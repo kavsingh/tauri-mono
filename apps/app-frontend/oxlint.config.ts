@@ -2,18 +2,15 @@ import path from "node:path";
 
 import router from "@tanstack/eslint-plugin-router";
 import { baseConfig, neverthrow } from "code-config/oxlint";
-import tailwindcss from "eslint-plugin-better-tailwindcss";
-import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
-import {
-	MatcherType,
-	SelectorKind,
-} from "eslint-plugin-better-tailwindcss/types";
 import jestDom from "eslint-plugin-jest-dom";
 import solid from "eslint-plugin-solid/configs/v2-strict";
 import testingLibrary from "eslint-plugin-testing-library";
 import { defineConfig } from "oxlint";
+import { tailwindcss } from "oxlint-tailwindcss/config";
 
 import type { DummyRuleMap, OxlintConfig } from "oxlint";
+
+const tailwindRecommended = tailwindcss({ recommended: true });
 
 const config: OxlintConfig = defineConfig({
 	extends: [baseConfig, neverthrow],
@@ -33,33 +30,10 @@ const config: OxlintConfig = defineConfig({
 			components: { Link: "a" },
 		},
 
-		"better-tailwindcss": {
-			cwd: import.meta.dirname,
-			entryPoint: path.resolve(import.meta.dirname, "./src/index.css"),
-			selectors: [
-				...getDefaultSelectors(),
-				...["^classNames$", "^.+ClassNames$"].map((name) => ({
-					name,
-					kind: SelectorKind.Attribute,
-					match: [
-						{ type: MatcherType.String },
-						{ type: MatcherType.ObjectValue },
-					],
-				})),
-				{
-					name: "^.+ClassName$",
-					kind: SelectorKind.Variable,
-					match: [{ type: MatcherType.String }],
-				},
-				{
-					name: "^.+ClassNames$",
-					kind: SelectorKind.Variable,
-					match: [
-						{ type: MatcherType.String },
-						{ type: MatcherType.ObjectValue },
-					],
-				},
-			],
+		tailwindcss: {
+			entryPoint: path.resolve(import.meta.dirname, "src/index.css"),
+			attributePatterns: ["^classNames$", "^.+ClassName$", "^.+ClassNames$"],
+			variablePatterns: ["^.+ClassName$", "^.+ClassNames$"],
 		},
 
 		vitest: { typecheck: true },
@@ -71,7 +45,7 @@ const config: OxlintConfig = defineConfig({
 			jsPlugins: [
 				"eslint-plugin-solid",
 				"@tanstack/eslint-plugin-router",
-				"eslint-plugin-better-tailwindcss",
+				...tailwindRecommended.jsPlugins,
 			],
 			rules: {
 				"eslint/no-console": "error",
@@ -115,10 +89,10 @@ const config: OxlintConfig = defineConfig({
 					{},
 				),
 
-				...tailwindcss.configs["recommended-error"].rules,
-				"better-tailwindcss/enforce-consistent-line-wrapping": "off",
-				"better-tailwindcss/enforce-consistent-variant-order": "error",
-				"better-tailwindcss/enforce-logical-properties": "error",
+				...tailwindRecommended.rules,
+				"tailwindcss/enforce-logical": "error",
+				"tailwindcss/prefer-scale-token": "error",
+				"tailwindcss/prefer-theme-tokens": "error",
 			},
 		},
 
