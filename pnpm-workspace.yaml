@@ -9,12 +9,6 @@ packages:
   - apps/*
   - packages/*
 
-skills:
-  dirs:
-    - .agent/skills
-    - .claude/skills
-    - .github/skills
-
 savePrefix: ''
 
 catalog:
@@ -24,7 +18,7 @@ catalog:
   neverthrow: 8.2.0
   oxlint: 1.98.0
   oxlint-plugin-eslint: 1.98.0
-  vite: 8.4.3
+  vite: 8.4.4
 
 catalogs:
   tauri:
@@ -36,14 +30,7 @@ catalogs:
 
   wdio:
     '@wdio/tauri-plugin': 2.0.0-next.1
-    '@wdio/tauri-service': 2.0.0-next.1
-
-allowBuilds:
-  edgedriver: true
-  esbuild: true
-  geckodriver: true
-  lefthook: true
-  nx: true
+    '@wdio/tauri-service': 2.0.0-next.2
 
 permissions:
   '@solidjs/web':
@@ -54,6 +41,16 @@ permissions:
     skills: true
   '@tanstack/solid-router':
     skills: true
+  edgedriver:
+    build: true
+  esbuild:
+    build: true
+  geckodriver:
+    build: true
+  lefthook:
+    build: true
+  nx:
+    build: true
   solid-js:
     skills: [reactivity-diagnostics, solid-2.0, solid-2.0-cheatsheet]
 
