@@ -4,30 +4,62 @@ description: Setup and install dependencies
 runs:
   using: composite
   steps:
-    - id: runner-key
+    - name: Set runner key
+      id: runner-key
       shell: bash
       run: echo "KEY=${{ runner.os }}-${{ runner.arch }}" >> $GITHUB_OUTPUT
 
-    - uses: actions/cache@v4
+    - name: Setup sccache
+      uses: mozilla-actions/sccache-action@v0.0.11
+
+    - name: Set sccache environment
+      shell: bash
+      run: |
+        echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
+        echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+
+    - name: Cache rust toolchains
+      uses: actions/cache@v4
       with:
         path: |
           ~/.rustup/toolchains
           ~/.rustup/update-hashes
           ~/.cargo/bin
-        key: ${{ steps.runner-key.outputs.KEY }}-rustup-${{ hashFiles('**/mise.toml') }}
+        key: ${{ steps.runner-key.outputs.KEY }}-rustup-${{ hashFiles('**/rust-toolchain.toml', '**/mise.toml') }}
         restore-keys: ${{ steps.runner-key.outputs.KEY }}-rustup-
 
-    - uses: jdx/mise-action@v5
+    - name: Setup mise
+      uses: jdx/mise-action@v5
 
-    - id: pnpm-cache
+    - name: Get pnpm store path
+      id: pnpm-cache
       shell: bash
       run: echo "STORE=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
 
-    - uses: actions/cache@v4
+    - name: Cache pnpm store
+      uses: actions/cache@v4
       with:
         path: ${{ steps.pnpm-cache.outputs.STORE }}
         key: ${{ steps.runner-key.outputs.KEY }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
         restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-store-
 
-    - run: pnpm install --frozen-lockfile
+    - name: Install pnpm dependencies
+      run: pnpm install --frozen-lockfile
       shell: bash
+
+    - name: Summarize setup
+      shell: bash
+      env:
+        PNPM_STORE: ${{ steps.pnpm-cache.outputs.STORE }}
+      run: |
+        {
+          echo "## Setup"
+          echo '```'
+          mise ls --current
+          node --version
+          pnpm --version
+          rustc --version
+          sccache --version
+          echo "pnpm store: $PNPM_STORE"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
