@@ -34,11 +34,11 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": ">=12.31.0",
-			"onFail": "download"
+			"version": "^12.31.0"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^26.0.0"
 		}
-	},
-	"engines": {
-		"node": ">=26.0.0"
 	}
 }

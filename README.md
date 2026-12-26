@@ -1,3 +1,5 @@
+# tauri-mono
+
 - `apps/app`: Tauri desktop app
 - `apps/app-frontend`: SolidJS + TailwindCSS frontend
 - `apps/app-e2e`: end-to-end tests

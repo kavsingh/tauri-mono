@@ -19,7 +19,7 @@ runs:
         echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
 
     - name: Cache rust toolchains
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: |
           ~/.rustup/toolchains
@@ -32,16 +32,16 @@ runs:
       uses: jdx/mise-action@v5
 
     - name: Get pnpm store path
-      id: pnpm-cache
+      id: get-pnpm-store
       shell: bash
       run: echo "STORE=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
 
     - name: Cache pnpm store
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
-        path: ${{ steps.pnpm-cache.outputs.STORE }}
-        key: ${{ steps.runner-key.outputs.KEY }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-store-
+        path: ${{ steps.get-pnpm-store.outputs.STORE }}
+        key: ${{ steps.runner-key.outputs.KEY }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-
 
     - name: Install pnpm dependencies
       run: pnpm install --frozen-lockfile
@@ -50,16 +50,15 @@ runs:
     - name: Summarize setup
       shell: bash
       env:
-        PNPM_STORE: ${{ steps.pnpm-cache.outputs.STORE }}
+        PNPM_STORE: ${{ steps.get-pnpm-store.outputs.STORE }}
       run: |
         {
           echo "## Setup"
           echo '```'
           mise ls --current
-          node --version
-          pnpm --version
-          rustc --version
-          sccache --version
-          echo "pnpm store: $PNPM_STORE"
+          echo "Rust version: $(rustc --version)"
+          echo "Node version: $(node --version)"
+          echo "pnpm version: $(pnpm --version)"
+          echo "sccache version: $(sccache --version)"
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
