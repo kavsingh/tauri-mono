@@ -2,5 +2,6 @@
 idiomatic_version_file_enable_tools = ["rust", "node", "pnpm"]
 
 [tools]
+"cargo:cargo-binstall" = "1"
 "cargo:cargo-nextest" = "0.9"
 "npm:npm-check-updates" = "23"
