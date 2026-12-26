@@ -4,21 +4,31 @@ description: Setup and install dependencies
 runs:
   using: composite
   steps:
+    - id: runner-key
+      shell: bash
+      run: echo "KEY=${{ runner.os }}-${{ runner.arch }}" >> $GITHUB_OUTPUT
+
     - uses: actions/cache@v4
       with:
         path: |
           ~/.rustup/toolchains
           ~/.rustup/update-hashes
           ~/.cargo/bin
-        key: ${{ runner.os }}-${{ runner.arch }}-rustup-${{ hashFiles('**/mise.toml') }}
+        key: ${{ steps.runner-key.outputs.KEY }}-rustup-${{ hashFiles('**/mise.toml') }}
+        restore-keys: ${{ steps.runner-key.outputs.KEY }}-rustup-
+
     - uses: jdx/mise-action@v5
+      with: { mise_env: ci }
+
     - id: pnpm-cache
       shell: bash
-      run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
+      run: echo "STORE=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
+
     - uses: actions/cache@v4
       with:
-        path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: ${{ runner.os }}-pnpm-store-
+        path: ${{ steps.pnpm-cache.outputs.STORE }}
+        key: ${{ steps.runner-key.outputs.KEY }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: ${{ steps.runner-key.outputs.KEY }}-pnpm-store-
+
     - run: pnpm install --frozen-lockfile
       shell: bash
