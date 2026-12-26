@@ -18,7 +18,6 @@ runs:
         restore-keys: ${{ steps.runner-key.outputs.KEY }}-rustup-
 
     - uses: jdx/mise-action@v5
-      with: { mise_env: ci }
 
     - id: pnpm-cache
       shell: bash
